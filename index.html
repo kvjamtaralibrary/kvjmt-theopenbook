@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KV Jamtara Library</title>
+
+<link rel="stylesheet" href="css/styles.css">
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ai-filter.js"></script>
+<script src="js/comments.js"></script>
+
+</head>
+
+<body>
+
+<header>
+<h1>📚 PM Shri KV Jamtara Library</h1>
+<nav>
+<a href="catalog.html">Book Catalog</a>
+<a href="leaderboard.html">Reading Leaderboard</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<div class="container">
+
+<h2>Welcome to The Open Book</h2>
+<p>This digital library portal allows students and teachers to explore books and share feedback.</p>
+
+<h3>Leave a Comment</h3>
+
+<textarea id="commentText" placeholder="Write your comment"></textarea>
+<br>
+<button onclick="submitComment()">Submit Comment</button>
+
+<h3>Approved Comments</h3>
+
+<div id="comments"></div>
+
+</div>
+
+<script>
+
+db.ref("approved_comments").on("value",snap=>{
+
+const comments=snap.val();
+const container=document.getElementById("comments");
+container.innerHTML="";
+
+for(let id in comments){
+
+let c=comments[id];
+
+let div=document.createElement("div");
+div.className="comment";
+
+div.innerHTML=`<b>${c.name}</b><p>${c.text}</p>`;
+
+container.appendChild(div);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

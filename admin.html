@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+
+</head>
+
+<body>
+
+<h2>Admin Moderation Dashboard</h2>
+
+<div id="pending"></div>
+
+<script>
+
+firebase.auth().onAuthStateChanged(user=>{
+
+if(!user || user.email!="kvjamtaralibrary@gmail.com"){
+document.body.innerHTML="Unauthorized";
+return;
+}
+
+});
+
+db.ref("pending_comments").on("value",snap=>{
+
+const data=snap.val();
+const container=document.getElementById("pending");
+container.innerHTML="";
+
+for(let id in data){
+
+let c=data[id];
+
+let div=document.createElement("div");
+
+div.innerHTML=`
+<p><b>${c.name}</b>: ${c.text}</p>
+<button onclick="approve('${id}')">Approve</button>
+<button onclick="reject('${id}')">Reject</button>
+<hr>
+`;
+
+container.appendChild(div);
+
+}
+
+});
+
+function approve(id){
+
+db.ref("pending_comments/"+id).once("value").then(snap=>{
+
+db.ref("approved_comments/"+id).set(snap.val());
+db.ref("pending_comments/"+id).remove();
+
+});
+
+}
+
+function reject(id){
+
+db.ref("pending_comments/"+id).remove();
+
+}
+
+</script>
+
+</body>
+</html>
